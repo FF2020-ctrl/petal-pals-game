@@ -1,6 +1,6 @@
 
 #Initialize Pygame
-
+           
 import pygame
 
 pygame.init()
