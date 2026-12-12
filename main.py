@@ -68,16 +68,13 @@ def camera(cam_x, cam_y):
 
     return cam_x, cam_y
 
-def seedling(seedlings, cam_x, cam_y, world_x, world_y):
+def seedling(seedlings, cam_x, cam_y):
 
     for x, y in list(seedlings.keys()):
 
-        seedling_x = x - cam_x - (seedling_img.get_width()//2)
-        seedling_y = y - cam_y - (seedling_img.get_width()-20)
-
         seedling_rect = pygame.Rect(
-            seedling_x - 20,
-            seedling_y,
+            x - seedling_img.get_width()//2 - 20,
+            y - (seedling_img.get_height()-20),
             seedling_img.get_width() + 40,
             seedling_img.get_height() + 20
         )
@@ -94,13 +91,17 @@ def seedling(seedlings, cam_x, cam_y, world_x, world_y):
 
         if collision:
             seedlings[(x, y)] = 0
-            return True
+            continue
 
-        seedlings[(world_x, world_y)] = seedling_rect
+        seedlings[(x, y)] = seedling_rect
 
-        pygame.draw.rect(screen, (255, 0, 0), seedling_rect, 2)
 
-        screen.blit(seedling_img, (seedling_x, seedling_y))
+        screen_x = seedling_rect.x - cam_x + 20
+        screen_y = seedling_rect.y - cam_y + 20
+
+
+
+        screen.blit(seedling_img, (screen_x, screen_y))
 
     return False
 
@@ -129,10 +130,11 @@ while running:
 
             seedlings[(world_x, world_y)] = 0
             
-
-    collision = seedling(seedlings, cam_x, cam_y, world_x, world_y)
+    collision = seedling(seedlings, cam_x, cam_y)
     print(seedlings)
     print(collision)
+    print(world_x, world_y)
+    print(cam_x,cam_y)
 
 
     pygame.display.flip()
